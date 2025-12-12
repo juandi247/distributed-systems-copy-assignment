@@ -1,0 +1,27 @@
+#this should be your first manifest
+---
+#this should be your second manifest
+---
+#and so on 
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: juandikube
+  labels:
+    app: 
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+      - name: worker-pod
+        image: docker.io/library/workertest:latest
+        imagePullPolicy: IfNotPresent
+
